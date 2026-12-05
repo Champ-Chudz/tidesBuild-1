@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dyxpcrdltwrtr"]
 
+[ext_resource type="Script" uid="uid://ce6wurs0by6kd" path="res://loot_text.gd" id="1_ckycu"]
+
 [sub_resource type="GDScript" id="GDScript_g4v7s"]
 script/source = "extends RigidBody3D
 
@@ -14,7 +16,7 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		isNextToLoot = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if isNextToLoot and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E and Global.lootHeld < 3:
+	if isNextToLoot and Global.lootHeld < 3 and event.is_action_pressed(\"Activate\"):
 		Global.lootHeld += 1
 		queue_free()
 "
@@ -42,10 +44,11 @@ shape = SubResource("CylinderShape3D_yf5fn")
 transform = Transform3D(1.535, 0, 0, 0, 1.535, 0, 0, 0, 1.535, 0, -0.029785156, 0)
 shape = SubResource("CapsuleShape3D_yf5fn")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=457536958]
+[node name="LootText" type="Label3D" parent="." unique_id=457536958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1146035, 0)
 billboard = 1
 text = "Press E to pick up"
+script = ExtResource("1_ckycu")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

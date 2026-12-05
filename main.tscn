@@ -34,7 +34,6 @@ volumetric_fog_density = 0.03
 volumetric_fog_albedo = Color(0.16142699, 0.1614323, 0.20180693, 1)
 volumetric_fog_emission_energy = 68.15
 volumetric_fog_length = 128.0
-adjustment_enabled = true
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_272bh"]
 _shader_parameters = {

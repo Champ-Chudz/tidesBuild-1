@@ -40,5 +40,13 @@ offset_top = -31.0
 offset_right = -73.0
 text = "Start"
 
+[node name="Button3" type="Button" parent="." unique_id=568842048]
+offset_left = -226.0
+offset_top = -127.0
+offset_right = -147.0
+offset_bottom = -96.0
+text = "Keybinds"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

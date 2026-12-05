@@ -1,5 +1,8 @@
 extends Label3D
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	text = "Press E to put down loot\n" + "loot down:" + str(Global.lootInBoat)
+func _ready() -> void:
+	Keybinds.changed.connect(_refresh)
+	_refresh()
+
+func _refresh() -> void:
+	text = "Press %s to put down loot\nLoot down: %d" % [Keybinds.get_bind_text(&"Activate"), Global.lootInBoat]

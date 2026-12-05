@@ -17,7 +17,7 @@ func _physics_process(delta: float) -> void:
 	if active:
 		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
-		input_dir = Input.get_vector("A_Input", "D_Input", "W_Input", "S_Input")
+		input_dir = Input.get_vector("Move_Left", "Move_Right", "Move_Forward", "Move_Back")
 
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
@@ -31,9 +31,9 @@ func _physics_process(delta: float) -> void:
 		# No gravity, W/S move up and down
 		velocity.y = 0.0
 		if active:
-			if Input.is_action_pressed("W_Input"):
+			if Input.is_action_pressed("Move_Forward"):
 				velocity.y = CLIMB_SPEED
-			elif Input.is_action_pressed("S_Input"):
+			elif Input.is_action_pressed("Move_Back"):
 				velocity.y = -CLIMB_SPEED
 			# Jump off the ladder
 			if Input.is_action_just_pressed("ui_accept"):
@@ -75,7 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera.rotate_x(-event.relative.y * PlayerSensitivity)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-60), deg_to_rad(60))
 
-	if Global.inLootZone == true and Global.lootHeld > 0 and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+	if Global.inLootZone and Global.lootHeld > 0 and event.is_action_pressed("Activate"):
 		Global.lootInBoat += 1
 		Global.lootHeld -= 1
 
