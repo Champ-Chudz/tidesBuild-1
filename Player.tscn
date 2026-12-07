@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://be8o5chx6neqr"]
 
 [ext_resource type="Script" uid="uid://dtf5x8kxj6xlo" path="res://Player.gd" id="1_xhfnw"]
+[ext_resource type="Shader" uid="uid://hiterbxw0x4c" path="res://main.gdshader" id="2_kne1u"]
 [ext_resource type="Script" uid="uid://c3gi4dp3du3bi" path="res://label.gd" id="2_kpjcp"]
+[ext_resource type="Script" uid="uid://b44petihxmvu0" path="res://mesh_instance_3d.gd" id="3_e80uo"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_57qmd"]
 
@@ -16,7 +18,47 @@ func _process(_delta: float):
 
 [sub_resource type="LabelSettings" id="LabelSettings_kpjcp"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=369606752 groups=["camera"]]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+render_priority = 0
+shader = ExtResource("2_kne1u")
+shader_parameter/fog_color = Color(0.02, 0.02, 0.03, 1)
+shader_parameter/player_pos = Vector3(0, 0, 0)
+shader_parameter/clear_radius = 3.0
+shader_parameter/dark_radius = 14.0
+shader_parameter/density = 0.25
+shader_parameter/noise_scale = 0.08
+shader_parameter/wind = Vector3(0.02, 0.005, 0.01)
+shader_parameter/max_distance = 40.0
+shader_parameter/glow_strength = 0.04
+shader_parameter/steps = 16
+shader_parameter/light_count = 0
+shader_parameter/light_pos = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_col = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_range = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6j28o"]
+render_priority = 0
+shader = ExtResource("2_kne1u")
+shader_parameter/fog_color = Color(0.02, 0.02, 0.03, 1)
+shader_parameter/player_pos = Vector3(0, 0, 0)
+shader_parameter/clear_radius = 3.0
+shader_parameter/dark_radius = 14.0
+shader_parameter/density = 0.25
+shader_parameter/noise_scale = 0.08
+shader_parameter/wind = Vector3(0.02, 0.005, 0.01)
+shader_parameter/max_distance = 40.0
+shader_parameter/glow_strength = 0.04
+shader_parameter/steps = 16
+shader_parameter/light_count = 0
+shader_parameter/light_pos = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_col = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/light_range = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
+material = SubResource("ShaderMaterial_6j28o")
+size = Vector2(2, 2)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=369606752 groups=["camera", "player"]]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("1_xhfnw")
 
@@ -75,16 +117,18 @@ offset_right = 165.0
 offset_bottom = 32.0
 text = "Help, I Ran a ground"
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1729743969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0134307)
-light_energy = 5.509
-spot_range = 44.665
-spot_angle = 32.7
-spot_angle_attenuation = 5.098222
-
 [node name="TideupTimer" type="Timer" parent="." unique_id=1474219594]
 one_shot = true
 ignore_time_scale = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1104797228 groups=["fog_lights"]]
+omni_range = 30.0
+
+[node name="PlayerFog" type="MeshInstance3D" parent="." unique_id=579864413]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.9602386, 0)
+material_override = SubResource("ShaderMaterial_yf5fn")
+mesh = SubResource("QuadMesh_g4v7s")
+script = ExtResource("3_e80uo")
 
 [connection signal="pressed" from="CanvasLayer/RiseButton" to="." method="_on_rise_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/LowerButton" to="." method="_on_lower_button_pressed"]

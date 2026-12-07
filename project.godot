@@ -43,6 +43,8 @@ import/blender/enabled=false
 
 player=""
 camera=""
+Boat_Fog=""
+fog_lights=""
 
 [input]
 

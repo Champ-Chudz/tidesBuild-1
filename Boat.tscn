@@ -86,7 +86,7 @@ points = PackedVector3Array(2.4, -0.8, 1.4, 2.4, -0.8, 1.9, 2.4, -0.7, 2, 2.4, 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(1, 7.743042, 1.9376221)
 
-[node name="FloatingBody" type="RigidBody3D" unique_id=1451879912 groups=["camera"]]
+[node name="FloatingBody" type="RigidBody3D" unique_id=1451879912 groups=["camera", "player"]]
 collision_mask = 2
 mass = 1000.0
 script = ExtResource("1_61h38")
@@ -99,7 +99,7 @@ mesh = ExtResource("2_yq70o")
 skin = SubResource("Skin_1bvp3")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1838960399]
-transform = Transform3D(1, 0, 0, 0, 0.941549, 0.33687603, 0, -0.33687603, 0.941549, -0.9293022, 24.408976, 48.13823)
+transform = Transform3D(1, 0, 0, 0, 0.9049577, 0.42550156, 0, -0.42550156, 0.9049577, -0.9293022, 22.037323, 15.066078)
 
 [node name="Area3Dcameracontrol" type="Area3D" parent="." unique_id=30404392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.739625, 2.671507)
@@ -235,6 +235,9 @@ shape = SubResource("BoxShape3D_57qmd")
 transform = Transform3D(0.043574482, 0, -0.9990503, 0, 1, 0, 0.9990503, 0, 0.043574482, 0.62268734, 1.6192188, 0.2929144)
 text = "Ladder"
 font_size = 52
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=716013976 groups=["fog_lights"]]
+omni_range = 160.55989
 
 [connection signal="body_entered" from="Area3Dcameracontrol" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3Dcameracontrol" to="." method="_on_area_3d_body_exited"]
