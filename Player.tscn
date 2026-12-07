@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dtf5x8kxj6xlo" path="res://Player.gd" id="1_xhfnw"]
 [ext_resource type="Shader" uid="uid://hiterbxw0x4c" path="res://main.gdshader" id="2_kne1u"]
 [ext_resource type="Script" uid="uid://c3gi4dp3du3bi" path="res://label.gd" id="2_kpjcp"]
+[ext_resource type="Script" uid="uid://da7feg72wx20k" path="res://omni_light_3d.gd" id="3_cxr5p"]
 [ext_resource type="Script" uid="uid://b44petihxmvu0" path="res://mesh_instance_3d.gd" id="3_e80uo"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_57qmd"]
@@ -121,8 +122,10 @@ text = "Help, I Ran a ground"
 one_shot = true
 ignore_time_scale = true
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1104797228 groups=["fog_lights"]]
-omni_range = 30.0
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1104797228 node_paths=PackedStringArray("player") groups=["fog_lights"]]
+omni_range = 1000.0
+script = ExtResource("3_cxr5p")
+player = NodePath("..")
 
 [node name="PlayerFog" type="MeshInstance3D" parent="." unique_id=579864413]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.9602386, 0)

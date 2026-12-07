@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ke5gee4m0gwk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="Animation" id="Animation_xy6cp"]
+resource_name = "ClamTrapAnim"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_icqad"]
+_data = {
+&"ClamTrapAnim": SubResource("Animation_xy6cp")
+}
+
+[node name="ClamTrap" type="CharacterBody3D" unique_id=1538898034]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1250235963]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1888956445]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=58168127]
+libraries/ = SubResource("AnimationLibrary_icqad")

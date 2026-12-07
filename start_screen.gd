@@ -5,8 +5,15 @@ func _on_button_2_pressed() -> void:
 
 
 func _on_button_pressed() -> void:
-	get_tree().quit()
+	if OS.has_feature("web"):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		get_tree().quit()
 
 
 func _on_button_3_pressed() -> void:
 	LoadingScene.load_scene("res://keybind_screen.tscn")
+
+func _ready():
+	if OS.has_feature("web"):
+		$Button.text = "Fullscreen"
